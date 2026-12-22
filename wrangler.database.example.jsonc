@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-factory",
+  "compatibility_date": "2026-12-22",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-factory",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

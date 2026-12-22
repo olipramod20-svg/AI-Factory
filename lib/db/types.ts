@@ -1,0 +1,13 @@
+export interface Statement {
+  bind(...values: (string | number | null)[]): Statement;
+  first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
+  run(): Promise<unknown>;
+}
+export interface Database { prepare(sql: string): Statement }
+export interface ObjectStore {
+  get(key: string): Promise<{ body: ReadableStream } | null>;
+  put(key: string, value: ReadableStream | ArrayBuffer | string): Promise<unknown>;
+  delete(key: string): Promise<unknown>;
+}
+export interface Bindings { DB?: Database; FILES?: ObjectStore }

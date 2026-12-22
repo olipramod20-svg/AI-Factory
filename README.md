@@ -1,2 +1,53 @@
-# AI-Factory
-all ai for development are integrated
+# AI FACTORY
+
+**ONE PROMPT. MULTIPLE AI ENGINES. COMPLETE PROJECTS.**
+
+AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. Model execution, agents, previews and GitHub publishing are planned.
+
+## What works
+
+- Responsive workspace navigation, appearance settings and project search
+- Prompt validation with an explicit unavailable-engine message
+- Shared project creation, listing, editing, status changes and deletion when D1 is configured
+- Database-backed dashboard metrics and recent projects
+- D1 migration, R2 file storage interface and health endpoint
+
+## Architecture
+
+The App Router renders React views. Versioned route handlers call a project repository backed by D1. Cloudflare bindings remain on the server. The R2 adapter is ready for future file workflows. See [architecture](docs/ARCHITECTURE.md) and [database](docs/DATABASE.md).
+
+## Stack
+
+TypeScript, React, Next.js App Router APIs via vinext, Vite, Tailwind CSS, Lucide, Cloudflare Workers, D1 and R2. Vitest, ESLint and Playwright cover checks.
+
+## Development
+
+Use Node.js 24 or newer and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. Without a D1 binding, the dashboard shows a storage configuration state. For a local database or deployment, follow [Cloudflare deployment](docs/CLOUDFLARE_DEPLOYMENT.md).
+
+## Checks
+
+```sh
+npm run check
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+The unit suite runs the migration against SQLite and exercises the API lifecycle. Browser tests cover navigation, prompt states and mobile appearance.
+
+## Configuration
+
+`FACTORY_D1_ID` and `FACTORY_R2_BUCKET` are optional build-time resource identifiers read by `cloudflare.config.ts`. No AI API keys are required. The generated Worker receives bindings when configured.
+
+## Current limitations
+
+This is a shared workspace. Account authentication and per-user access control are not implemented. Anyone who can reach a configured project API can manage shared project metadata. Do not place private data in it or expose a configured workspace publicly until identity and access controls are implemented. Published is a metadata status and does not perform a deployment. The generation button explains that the engine is unavailable.
+
+See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) for the remaining phases.
