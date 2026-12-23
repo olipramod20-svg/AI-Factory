@@ -2,7 +2,7 @@
 
 **ONE PROMPT. MULTIPLE AI ENGINES. COMPLETE PROJECTS.**
 
-AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. The model registry includes a reviewed provider directory and a public OpenRouter catalog adapter. The routing core supports classification and selection previews. Inference adapters, agents, previews and GitHub publishing are planned.
+AI Factory is a cloud development workspace with a responsive dashboard, project management, a model registry, a central router and persistent agent workflows. The optional Workers AI adapter requires verified model access. Project previews and GitHub publishing remain planned.
 
 ## What works
 
@@ -12,6 +12,7 @@ AI Factory is the foundation for a cloud development workspace. This phase provi
 - Database-backed dashboard metrics and recent projects
 - D1 migrations, R2 file storage interface and health endpoint
 - Model Center with provider and model browsing, filters and public catalog previews
+- Agent Center with persistent task graphs, routed execution, reviews and approved project files
 
 ## Architecture
 
@@ -59,4 +60,8 @@ See [registry architecture](docs/AI_MODEL_REGISTRY.md), [provider status](docs/P
 
 ## AI router
 
-See [router architecture](docs/AI_ROUTER.md), [API](docs/ROUTER_API.md) and [configuration](docs/ROUTER_CONFIGURATION.md). No production inference adapters are registered.
+See [router architecture](docs/AI_ROUTER.md), [API](docs/ROUTER_API.md) and [configuration](docs/ROUTER_CONFIGURATION.md). Workers AI is opt-in and requires verified model access.
+
+## Agent orchestration
+
+See [agent architecture, configuration and API](docs/AGENT_ORCHESTRATION.md). Workflows require D1. Applying approved files requires R2. Workflow steps are driven from the command center.

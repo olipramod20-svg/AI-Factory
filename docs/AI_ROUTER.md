@@ -2,7 +2,7 @@
 
 ## Current scope
 
-The router implements deterministic classification, eligibility checks, scoring, bounded fallback and metadata persistence behind an inference adapter interface. No production inference adapters are registered. The Phase 2 OpenRouter adapter lists public catalog metadata only. The deployed execute endpoint therefore returns an unavailable response.
+The router implements deterministic classification, eligibility checks, scoring, bounded fallback and metadata persistence behind an inference adapter interface. An optional Workers AI adapter is available when the binding and free-plan confirmation are configured. The Phase 2 OpenRouter adapter lists public catalog metadata only. See [agent orchestration](AGENT_ORCHESTRATION.md) for model verification and configuration.
 
 ## Selection
 
@@ -28,4 +28,4 @@ Health is derived from recorded attempts. Transient failures create a cooldown u
 
 Migration 0004 adds routing requests, attempts, usage, health, quota snapshots and configuration. Records contain selection metadata and categories without the task text. The history repository uses a D1 batch when available. Its save operation prunes records older than the configured retention period, default 30 days.
 
-The API currently does not persist previews or unavailable executions. Production execution requires a future adapter integration and an authorized caller. The repository can be supplied as the execution sink when that integration is available.
+The API does not persist previews. Execution records can be persisted to D1. Requests without an eligible verified model return an unavailable response.

@@ -1,3 +1,4 @@
+import { handleAgentsApi } from "../agents/api";
 import { handleRouterApi } from "../ai/router/api";
 import { handleRegistryApi } from "../ai/api";
 import type { Bindings } from "../db/types";
@@ -9,8 +10,25 @@ export async function handleApi(request: Request, path: string[], bindings: Bind
   const route = path.join("/");
   const method = request.method;
   if (route === "health" && method === "GET") return reply({ data: { service: "ai-factory", status: "ok", storage: bindings.DB ? "configured" : "unconfigured" } });
+  if (path[0] === "agents") return handleAgentsApi(request, path, bindings);
   if (path[0] === "router") return handleRouterApi(request, path, bindings);
   if (path[0] === "models" || path[0] === "providers") return handleRegistryApi(request, path, bindings);
+  if (path[0] === "projects" && path[2] === "files" && (path.length === 3 || path.length === 4)) {
+    if (method !== "GET") return fail("METHOD_NOT_ALLOWED","Method not supported.",405);
+    if (!bindings.DB) return fail("STORAGE_UNAVAILABLE","Workspace storage is not configured.",503);
+    try {
+      if (!await new ProjectRepository(bindings.DB).get(path[1])) return fail("NOT_FOUND","Project not found.",404);
+      if (path.length === 3) {
+        const rows = await bindings.DB.prepare("SELECT id,file_path,version,created_at FROM project_files WHERE project_id=? ORDER BY file_path,version DESC LIMIT 200").bind(path[1]).all();
+        return reply({data:rows.results});
+      }
+      const row = await bindings.DB.prepare("SELECT storage_key FROM project_files WHERE project_id=? AND id=?").bind(path[1],path[3]).first<{storage_key:string}>();
+      if (!row) return fail("NOT_FOUND","File not found.",404);
+      if (!bindings.FILES) return fail("STORAGE_UNAVAILABLE","File storage is not configured.",503);
+      const file = await bindings.FILES.get(row.storage_key);
+      return file ? new Response(file.body,{headers:{"Content-Type":"text/plain; charset=utf-8"}}) : fail("NOT_FOUND","File content not found.",404);
+    } catch { return fail("STORAGE_ERROR","Project files are unavailable.",500); }
+  }
   const projects = path[0] === "projects" && path.length <= 2;
   if (!projects && route !== "dashboard/stats") return fail("NOT_FOUND", "Endpoint not found.", 404);
   if (!bindings.DB) return fail("STORAGE_UNAVAILABLE", "Workspace storage is not configured.", 503);

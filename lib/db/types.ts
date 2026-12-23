@@ -10,4 +10,8 @@ export interface ObjectStore {
   put(key: string, value: ReadableStream | ArrayBuffer | string): Promise<unknown>;
   delete(key: string): Promise<unknown>;
 }
-export interface Bindings { DB?: Database; FILES?: ObjectStore; FREE_ONLY_MODE?: string }
+export interface Bindings {
+  DB?: Database; FILES?: ObjectStore; FREE_ONLY_MODE?: string;
+  AI?: import("../ai/providers/workers-ai").WorkersAiBinding;
+  WORKERS_AI_FREE_PLAN?: string;
+}

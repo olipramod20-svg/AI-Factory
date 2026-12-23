@@ -1,6 +1,7 @@
 "use client";
 import { ModelCenter } from "./model-center";
 import { RoutingCenter } from "./routing-center";
+import { AgentCenter } from "./agent-center";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, CirclePlus, Clock3, Command, Database, FileStack, FolderOpen, Layers3, Menu, Moon, PanelLeftClose, Plus, Rocket, Search, Settings2, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { navigation, capabilities } from "./navigation";
@@ -138,6 +139,8 @@ export function Workspace({ path }: { path: string[] }) {
         </div></> : <p role="status">Project unavailable or not found.</p>}</>;
   } else if (section === "router") {
     body = <RoutingCenter/>;
+  } else if (section === "agent-center") {
+    body = <AgentCenter/>;
   } else if (section === "model-center") {
     body = <ModelCenter/>;
   } else if (section === "settings") {

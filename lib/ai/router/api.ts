@@ -1,22 +1,14 @@
 import type { Bindings } from "../../db/types";
-import { RegistryRepository } from "../registry";
+import { routingContext } from "./context";
 import { classify, validateTask } from "./classifier";
 import { readTaskJson } from "./request";
 import { executeRoute } from "./engine";
 import { effectiveConfig, RoutingHistoryRepository, type HistoryFilter } from "./history";
-import { selectCandidates, type RoutingContext } from "./selection";
-import { defaultConfig, taskCategories, type RouterConfig } from "./types";
+import { selectCandidates } from "./selection";
+import { defaultConfig, taskCategories } from "./types";
 
 const reply = (data: unknown, status = 200) => Response.json(data, { status });
 const fail = (code: string, message: string, status: number) => reply({ error: { code, message } }, status);
-async function context(bindings: Bindings): Promise<{ context: RoutingContext; config: RouterConfig }> {
-  const registry = new RegistryRepository(bindings.DB);
-  const history = bindings.DB ? new RoutingHistoryRepository(bindings.DB) : null;
-  const config = effectiveConfig(history ? await history.config() : defaultConfig, bindings.FREE_ONLY_MODE);
-  return { config, context: { models: await registry.models(), adapters: new Map(),
-    health: history ? await history.health(config.cooldownMs) : new Map(),
-    quotas: history ? await history.latestQuotas() : new Map() } };
-}
 export async function handleRouterApi(request: Request, path: string[], bindings: Bindings): Promise<Response> {
   const operation = path[1];
   if (path.length !== 2) return fail("NOT_FOUND", "Endpoint not found.", 404);
@@ -26,7 +18,7 @@ export async function handleRouterApi(request: Request, path: string[], bindings
       let task;
       try { task = validateTask(await readTaskJson(request)); }
       catch (e) { return fail("VALIDATION", e instanceof Error ? e.message : "Invalid task.", 400); }
-      const { context: ctx, config } = await context(bindings);
+      const { context: ctx, config } = await routingContext(bindings);
       if (operation === "preview") {
         const classification = classify(task);
         const candidates = selectCandidates(task, classification, ctx, config);
@@ -34,8 +26,10 @@ export async function handleRouterApi(request: Request, path: string[], bindings
           candidates: candidates.map(c => ({ modelId: c.model.id, providerId: c.model.providerId,
             eligible: c.eligible, score: c.score, breakdown: c.breakdown, reasons: c.reasons })) } });
       }
-      // No inference adapters are registered in this deployment.
-      const execution = await executeRoute(task, ctx, config, { signal: request.signal });
+      const execution = await executeRoute(task, ctx, config, { signal: request.signal,
+        sink: bindings.DB ? new RoutingHistoryRepository(bindings.DB) : undefined });
+      if (execution.result) return reply({ data: { output: execution.result.output, mode: execution.result.mode,
+        usage: execution.result.usage, record: execution.record, historyStored: execution.historyStored } });
       return reply({ error: { code: "NO_COMPATIBLE_MODEL", message: execution.explanation },
         data: { requestId: execution.record.id, status: execution.record.status, freeOnly: config.freeOnly || task.freeOnly === true } }, 503);
     }
@@ -44,9 +38,9 @@ export async function handleRouterApi(request: Request, path: string[], bindings
     const history = bindings.DB ? new RoutingHistoryRepository(bindings.DB) : null;
     if (operation === "config") return reply({ data: effectiveConfig(history ? await history.config() : defaultConfig, bindings.FREE_ONLY_MODE) });
     if (operation === "status") {
-      const config = effectiveConfig(history ? await history.config() : defaultConfig, bindings.FREE_ONLY_MODE);
-      const health = history ? [...(await history.health(config.cooldownMs)).entries()].map(([providerId, observation]) => ({ providerId, ...observation })) : [];
-      return reply({ data: { freeOnly: config.freeOnly, inferenceAdapters: 0, availableProviders: 0,
+      const { context: ctx, config } = await routingContext(bindings);
+      const health = [...ctx.health.entries()].map(([providerId, observation]) => ({ providerId, ...observation }));
+      return reply({ data: { freeOnly: config.freeOnly, inferenceAdapters: ctx.adapters.size, availableProviders: ctx.adapters.size,
         coolingDownProviders: health.filter(h => h.cooldownUntil && Date.parse(h.cooldownUntil) > Date.now()).length, health,
         storage: history ? "configured" : "unconfigured" } });
     }
