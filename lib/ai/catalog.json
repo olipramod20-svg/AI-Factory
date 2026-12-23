@@ -1,0 +1,170 @@
+{
+  "providers": [
+    {
+      "id": "google-gemini",
+      "name": "Google Gemini",
+      "protocol": "native",
+      "baseUrl": null,
+      "docsUrl": "https://ai.google.dev/gemini-api/docs/pricing",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free access is limited to selected models. Limits vary by model and project.",
+      "quotaSource": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "protocol": "openai-compatible",
+      "baseUrl": null,
+      "docsUrl": "https://console.groq.com/docs/openai",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free plan limits vary by model and organization.",
+      "quotaSource": "https://console.groq.com/docs/rate-limits",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "protocol": "openai-compatible",
+      "baseUrl": null,
+      "docsUrl": "https://huggingface.co/docs/inference-providers/en/pricing",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free accounts receive a small monthly credit allowance, subject to change.",
+      "quotaSource": "https://huggingface.co/docs/inference-providers/en/pricing",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "protocol": "openai-compatible",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "docsUrl": "https://openrouter.ai/docs/quickstart",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free variants have documented request limits. Account and model restrictions apply.",
+      "quotaSource": "https://openrouter.ai/collections/free-models",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "catalog_only"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "protocol": "openai-compatible",
+      "baseUrl": null,
+      "docsUrl": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free trial credits expire after 30 days and require a verified payment method. No recurring free tier is documented.",
+      "quotaSource": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "paymentRequired": true,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "protocol": "worker-binding",
+      "baseUrl": null,
+      "docsUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "10,000 Neurons per day included; some models require a paid plan.",
+      "quotaSource": "https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "github-models",
+      "name": "GitHub Models",
+      "protocol": "retired",
+      "baseUrl": null,
+      "docsUrl": "https://docs.github.com/en/github-models",
+      "freeTierStatus": "temporarily_unavailable",
+      "quotaNotes": "GitHub states the service was fully retired on July 30, 2026.",
+      "quotaSource": "https://docs.github.com/en/github-models",
+      "paymentRequired": null,
+      "status": "retired",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "protocol": "openai-compatible",
+      "baseUrl": null,
+      "docsUrl": "https://docs.together.ai/docs/administration/billing",
+      "freeTierStatus": "unverified",
+      "quotaNotes": "Billing documentation describes prepaid credits. Recurring free inference was not confirmed.",
+      "quotaSource": "https://docs.together.ai/docs/administration/billing",
+      "paymentRequired": null,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    },
+    {
+      "id": "pollinations",
+      "name": "Pollinations",
+      "protocol": "unconfirmed",
+      "baseUrl": null,
+      "docsUrl": "https://enter.pollinations.ai/help",
+      "freeTierStatus": "free_documented",
+      "quotaNotes": "Free models have limits and require an eligible positive balance. Quest credits may be available.",
+      "quotaSource": "https://enter.pollinations.ai/help",
+      "paymentRequired": false,
+      "status": "listed",
+      "regionNotes": null,
+      "docsReviewedAt": "2026-12-23",
+      "integrationStatus": "planned"
+    }
+  ],
+  "models": [
+    {
+      "id": "openrouter:prime-intellect%2Fintellect-4%3Afree",
+      "providerId": "openrouter",
+      "modelKey": "prime-intellect/intellect-4:free",
+      "name": "Prime Intellect: INTELLECT-4 (free)",
+      "version": "prime-intellect/intellect-4-20261218",
+      "description": "Text model listed in the OpenRouter catalog.",
+      "capabilities": [
+        "text",
+        "reasoning"
+      ],
+      "inputModalities": [
+        "text"
+      ],
+      "outputModalities": [
+        "text"
+      ],
+      "contextWindow": 1048576,
+      "maxOutputTokens": 131072,
+      "streaming": null,
+      "toolCalling": true,
+      "structuredOutput": true,
+      "availability": "catalog_listed",
+      "freeTierStatus": "free_documented",
+      "verificationStatus": "documented",
+      "verifiedAt": "2026-12-23",
+      "rateLimits": null,
+      "sourceUrl": "https://openrouter.ai/api/v1/models"
+    }
+  ]
+}

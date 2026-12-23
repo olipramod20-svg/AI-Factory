@@ -2,7 +2,7 @@
 
 **ONE PROMPT. MULTIPLE AI ENGINES. COMPLETE PROJECTS.**
 
-AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. Model execution, agents, previews and GitHub publishing are planned.
+AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. The model registry includes a reviewed provider directory and a public OpenRouter catalog adapter. Inference, agents, previews and GitHub publishing are planned.
 
 ## What works
 
@@ -10,7 +10,8 @@ AI Factory is the foundation for a cloud development workspace. This phase provi
 - Prompt validation with an explicit unavailable-engine message
 - Shared project creation, listing, editing, status changes and deletion when D1 is configured
 - Database-backed dashboard metrics and recent projects
-- D1 migration, R2 file storage interface and health endpoint
+- D1 migrations, R2 file storage interface and health endpoint
+- Model Center with provider and model browsing, filters and public catalog previews
 
 ## Architecture
 
@@ -51,3 +52,7 @@ The unit suite runs the migration against SQLite and exercises the API lifecycle
 This is a shared workspace. Account authentication and per-user access control are not implemented. Anyone who can reach a configured project API can manage shared project metadata. Do not place private data in it or expose a configured workspace publicly until identity and access controls are implemented. Published is a metadata status and does not perform a deployment. The generation button explains that the engine is unavailable.
 
 See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) for the remaining phases.
+
+## Model registry
+
+See [registry architecture](docs/AI_MODEL_REGISTRY.md), [provider status](docs/PROVIDER_INTEGRATION.md) and [free-tier verification](docs/FREE_TIER_VERIFICATION.md). The registry does not connect inference accounts or verify free access.

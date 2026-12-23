@@ -1,4 +1,5 @@
 "use client";
+import { ModelCenter } from "./model-center";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, CirclePlus, Clock3, Command, Database, FileStack, FolderOpen, Layers3, Menu, Moon, PanelLeftClose, Plus, Rocket, Search, Settings2, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { navigation, capabilities } from "./navigation";
@@ -134,6 +135,8 @@ export function Workspace({ path }: { path: string[] }) {
         <div className="detail-card"><div className="detail-meta"><span>{project.project_type}</span><span>{project.status}</span><span>Created {formatDate(project.created_at)}</span><span>Updated {formatDate(project.updated_at)}</span></div>
           <div className="command-actions"><button className="primary" onClick={() => openPanel("edit")}>Edit project</button><button className="secondary" onClick={() => openPanel("delete")}><Trash2 size={16}/> Delete</button></div>
         </div></> : <p role="status">Project unavailable or not found.</p>}</>;
+  } else if (section === "model-center") {
+    body = <ModelCenter/>;
   } else if (section === "settings") {
     body = <><div className="page-heading"><div><div className="eyebrow">WORKSPACE</div><h1>Settings</h1><p>Personalize this browser’s workspace appearance.</p></div></div>
       <div className="detail-card"><h2>Appearance</h2><div className="command-actions"><button className="secondary" onClick={() => changeTheme("dark")}><Moon size={16}/> Dark {theme === "dark" && <Check size={14}/>}</button><button className="secondary" onClick={() => changeTheme("light")}><Sun size={16}/> Light {theme === "light" && <Check size={14}/>}</button></div></div></>;

@@ -1,11 +1,13 @@
 # Database
 
-The first migration is `migrations/0001_foundation.sql`. It creates users, projects, project files, AI providers, AI models, agent tasks, project runs and GitHub repository records. Foreign keys and indexes support the relationships and common project queries.
+Apply migrations in order.
 
-The shared project API reads and writes only records with shared visibility. User IDs remain nullable until account integration is available. Private records are not exposed by this API. This phase does not implement per-user authorization.
+- `0001_foundation.sql` creates the workspace and initial provider and model tables.
+- `0002_model_registry.sql` adds registry metadata, indexed model fields, provider capabilities, quota records, verification logs and model capability tests.
+- `0003_registry_seed.sql` inserts the reviewed catalog snapshot.
 
-Apply the migration to a local or remote D1 database with Wrangler. The example migration configuration is `wrangler.database.example.jsonc`. Replace its placeholder database ID with the ID of your database in a local copy before running the commands in the deployment guide.
+The registry stores structured metadata as JSON in `registry_metadata`. Model capabilities, provider IDs, context limits and free-tier status also have database fields for future queries. Keep these fields consistent when writing new migrations.
 
-Project files store object keys for R2 rather than file contents. Provider credentials do not belong in these tables.
+The seed migration preserves existing rows. The test suite applies all migrations to SQLite and exercises the registry API. Cloudflare D1 deployment requires applying the migrations to the intended database.
 
-The Vitest suite applies the migration to an in-memory SQLite database and checks project creation, listing, updates, statistics and deletion.
+Workspace projects remain shared. Per-user ownership is not implemented.

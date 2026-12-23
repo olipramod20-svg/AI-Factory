@@ -1,3 +1,4 @@
+import { handleRegistryApi } from "../ai/api";
 import type { Bindings } from "../db/types";
 import { ProjectRepository } from "../projects/repository";
 import { validateProject } from "../projects/types";
@@ -7,7 +8,7 @@ export async function handleApi(request: Request, path: string[], bindings: Bind
   const route = path.join("/");
   const method = request.method;
   if (route === "health" && method === "GET") return reply({ data: { service: "ai-factory", status: "ok", storage: bindings.DB ? "configured" : "unconfigured" } });
-  if ((route === "models" || route === "providers") && method === "GET") return fail("NOT_IMPLEMENTED", "Model integrations are planned for a later phase.", 503);
+  if (path[0] === "models" || path[0] === "providers") return handleRegistryApi(request, path, bindings);
   const projects = path[0] === "projects" && path.length <= 2;
   if (!projects && route !== "dashboard/stats") return fail("NOT_FOUND", "Endpoint not found.", 404);
   if (!bindings.DB) return fail("STORAGE_UNAVAILABLE", "Workspace storage is not configured.", 503);

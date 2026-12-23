@@ -32,7 +32,7 @@ describe("foundation", () => {
   it("reports missing storage and planned services honestly", async () => {
     expect((await handleApi(request("GET"), ["health"], {})).status).toBe(200);
     expect((await handleApi(request("GET"), ["projects"], {})).status).toBe(503);
-    expect((await handleApi(request("GET"), ["models"], {})).status).toBe(503);
+    expect((await handleApi(request("GET"), ["models"], {})).status).toBe(200);
   });
   it("runs migration and project lifecycle through the API", async () => {
     const bindings = { DB: database() };
