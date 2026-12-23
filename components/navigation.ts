@@ -10,6 +10,7 @@ export const navigation = [
   { label: "Creative Studio", path: "/creative-studio", icon: Palette },
   { label: "Code Workspace", path: "/code-workspace", icon: Code2 },
   { label: "AI Model Center", path: "/model-center", icon: Boxes },
+  { label: "AI Router", path: "/router", icon: Workflow },
   { label: "Agent Center", path: "/agent-center", icon: Bot },
   { label: "GitHub Center", path: "/github-center", icon: GitFork },
   { label: "Settings", path: "/settings", icon: Settings },

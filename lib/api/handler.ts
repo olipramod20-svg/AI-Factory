@@ -1,3 +1,4 @@
+import { handleRouterApi } from "../ai/router/api";
 import { handleRegistryApi } from "../ai/api";
 import type { Bindings } from "../db/types";
 import { ProjectRepository } from "../projects/repository";
@@ -8,6 +9,7 @@ export async function handleApi(request: Request, path: string[], bindings: Bind
   const route = path.join("/");
   const method = request.method;
   if (route === "health" && method === "GET") return reply({ data: { service: "ai-factory", status: "ok", storage: bindings.DB ? "configured" : "unconfigured" } });
+  if (path[0] === "router") return handleRouterApi(request, path, bindings);
   if (path[0] === "models" || path[0] === "providers") return handleRegistryApi(request, path, bindings);
   const projects = path[0] === "projects" && path.length <= 2;
   if (!projects && route !== "dashboard/stats") return fail("NOT_FOUND", "Endpoint not found.", 404);

@@ -2,7 +2,7 @@
 
 **ONE PROMPT. MULTIPLE AI ENGINES. COMPLETE PROJECTS.**
 
-AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. The model registry includes a reviewed provider directory and a public OpenRouter catalog adapter. Inference, agents, previews and GitHub publishing are planned.
+AI Factory is the foundation for a cloud development workspace. This phase provides a responsive dashboard, project metadata management, a versioned API and Cloudflare storage integration points. The model registry includes a reviewed provider directory and a public OpenRouter catalog adapter. The routing core supports classification and selection previews. Inference adapters, agents, previews and GitHub publishing are planned.
 
 ## What works
 
@@ -56,3 +56,7 @@ See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) for the remaining pha
 ## Model registry
 
 See [registry architecture](docs/AI_MODEL_REGISTRY.md), [provider status](docs/PROVIDER_INTEGRATION.md) and [free-tier verification](docs/FREE_TIER_VERIFICATION.md). The registry does not connect inference accounts or verify free access.
+
+## AI router
+
+See [router architecture](docs/AI_ROUTER.md), [API](docs/ROUTER_API.md) and [configuration](docs/ROUTER_CONFIGURATION.md). No production inference adapters are registered.

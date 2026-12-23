@@ -9,6 +9,7 @@ export default defineConfig({
     assets: { htmlHandling: "none", notFoundHandling: "none", runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"] },
     env: {
       ASSETS: bindings.assets(),
+      ...(process.env.FREE_ONLY_MODE ? { FREE_ONLY_MODE: bindings.text(process.env.FREE_ONLY_MODE) } : {}),
       ...(databaseId ? { DB: bindings.d1({ id: databaseId, name: "ai-factory" }) } : {}),
       ...(bucketName ? { FILES: bindings.r2({ name: bucketName }) } : {}),
     },

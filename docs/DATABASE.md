@@ -11,3 +11,5 @@ The registry stores structured metadata as JSON in `registry_metadata`. Model ca
 The seed migration preserves existing rows. The test suite applies all migrations to SQLite and exercises the registry API. Cloudflare D1 deployment requires applying the migrations to the intended database.
 
 Workspace projects remain shared. Per-user ownership is not implemented.
+
+Migration 0004 adds routing requests, attempts, usage, health, quota snapshots and configuration.

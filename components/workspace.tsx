@@ -1,5 +1,6 @@
 "use client";
 import { ModelCenter } from "./model-center";
+import { RoutingCenter } from "./routing-center";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, CirclePlus, Clock3, Command, Database, FileStack, FolderOpen, Layers3, Menu, Moon, PanelLeftClose, Plus, Rocket, Search, Settings2, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { navigation, capabilities } from "./navigation";
@@ -135,6 +136,8 @@ export function Workspace({ path }: { path: string[] }) {
         <div className="detail-card"><div className="detail-meta"><span>{project.project_type}</span><span>{project.status}</span><span>Created {formatDate(project.created_at)}</span><span>Updated {formatDate(project.updated_at)}</span></div>
           <div className="command-actions"><button className="primary" onClick={() => openPanel("edit")}>Edit project</button><button className="secondary" onClick={() => openPanel("delete")}><Trash2 size={16}/> Delete</button></div>
         </div></> : <p role="status">Project unavailable or not found.</p>}</>;
+  } else if (section === "router") {
+    body = <RoutingCenter/>;
   } else if (section === "model-center") {
     body = <ModelCenter/>;
   } else if (section === "settings") {
@@ -150,7 +153,7 @@ export function Workspace({ path }: { path: string[] }) {
       <a className="brand" href="/"><Logo/><span>AI FACTORY<small>DEVELOPMENT WORKSPACE</small></span></a>
       <button className="mobile-close icon-button" aria-label="Close navigation" onClick={() => setMobile(false)}><PanelLeftClose size={18}/></button>
       <div className="nav-caption">WORKSPACE</div>
-      <nav aria-label="Main navigation">{navigation.map(({label,path:href,icon:Icon},i) => <div key={href}>{(i === 3 || i === 9 || i === 12) && <div className="nav-caption">{i === 3 ? "BUILD TOOLS" : i === 9 ? "MANAGEMENT" : "PREFERENCES"}</div>}
+      <nav aria-label="Main navigation">{navigation.map(({label,path:href,icon:Icon},i) => <div key={href}>{(i === 3 || i === 9 || href === "/settings") && <div className="nav-caption">{i === 3 ? "BUILD TOOLS" : i === 9 ? "MANAGEMENT" : "PREFERENCES"}</div>}
         <a href={href} className={"nav-link " + ((section === "" && href === "/") || (section && href === "/" + section) ? "active" : "")} aria-current={((section === "" && href === "/") || href === "/" + section) ? "page" : undefined}><Icon size={18}/><span>{label}</span></a></div>)}</nav>
       <div className="sidebar-footer"><div className="footer-symbol"><Command size={17}/></div><div>AI Factory<small>Foundation · v0.1</small></div></div>
     </aside>

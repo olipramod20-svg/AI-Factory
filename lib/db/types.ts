@@ -4,10 +4,10 @@ export interface Statement {
   all<T>(): Promise<{ results: T[] }>;
   run(): Promise<unknown>;
 }
-export interface Database { prepare(sql: string): Statement }
+export interface Database { prepare(sql: string): Statement; batch?(statements: Statement[]): Promise<unknown> }
 export interface ObjectStore {
   get(key: string): Promise<{ body: ReadableStream } | null>;
   put(key: string, value: ReadableStream | ArrayBuffer | string): Promise<unknown>;
   delete(key: string): Promise<unknown>;
 }
-export interface Bindings { DB?: Database; FILES?: ObjectStore }
+export interface Bindings { DB?: Database; FILES?: ObjectStore; FREE_ONLY_MODE?: string }
