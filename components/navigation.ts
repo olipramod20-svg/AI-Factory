@@ -3,6 +3,7 @@ export const navigation = [
   { label: "Dashboard", path: "/", icon: LayoutDashboard },
   { label: "AI Command Center", path: "/command-center", icon: Command },
   { label: "My Projects", path: "/projects", icon: FolderOpen },
+  { label: "Project Builder", path: "/project-builder", icon: Code2 },
   { label: "Website Builder", path: "/website-builder", icon: Globe },
   { label: "Game Studio", path: "/game-studio", icon: Gamepad2 },
   { label: "App Builder", path: "/app-builder", icon: AppWindow },

@@ -27,6 +27,7 @@ export function AgentCenter() {
   const [busy,setBusy] = useState(false);
   const [feedback,setFeedback] = useState<Record<string,string>>({});
   const [assignment,setAssignment] = useState<Record<string,string>>({});
+  useEffect(() => { setSelected(new URLSearchParams(window.location.search).get("workflowId") ?? ""); },[]);
   const refresh = useCallback(async (id: string) => {
     const a = await api<AgentProfile[]>("agents");
     setAgents(a);

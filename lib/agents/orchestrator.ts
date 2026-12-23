@@ -24,7 +24,8 @@ export function validateFiles(value: unknown) {
       f.path.split("/").some(p => !p || p === "." || p === "..") || paths.has(f.path) ||
       typeof f.content !== "string" || f.content.length > 16000) throw new Error("Invalid project file.");
     paths.add(f.path);
-    return { path:f.path, content:f.content };
+    if (f.expectedVersion !== undefined && (typeof f.expectedVersion !== "number" || !Number.isSafeInteger(f.expectedVersion) || f.expectedVersion < 0)) throw new Error("Invalid file version.");
+    return { path:f.path, content:f.content, ...(f.expectedVersion === undefined ? {} : {expectedVersion:f.expectedVersion as number}) };
   });
 }
 export function taskPrompt(w: Workflow, t: Task, artifacts: string[], limits: Limits) {
@@ -32,13 +33,14 @@ export function taskPrompt(w: Workflow, t: Task, artifacts: string[], limits: Li
   const schema = t.agent_type === "planner"
     ? 'Return JSON with tasks, an array of {key,title,description,agent,dependsOn}. Agent must be research, architect, developer, assets, tester or deployment. Dependencies are task keys. Use only necessary tasks.'
     : t.agent_type === "developer"
-      ? 'Return JSON with summary and artifact strings, and files as an array of {path,content} for project text files.'
+      ? 'Return JSON with summary and artifact strings, and files as an array of {path,content,expectedVersion}. Use the supplied existing file version for changes and 0 for new files. Preserve unrelated content.'
       : 'Return JSON with summary and artifact, both nonempty strings.';
   const header = p.instructions + "\n" + schema + "\nTask: " + t.task_description + "\n";
-  return (header + selectContext(w.request, artifacts, limits.contextChars)).slice(0,8000);
+  return header + selectContext(w.request, artifacts, Math.max(0,Math.min(limits.contextChars,8000-header.length)));
 }
 export class Orchestrator {
-  constructor(private repo: AgentRepository, private routing: RoutingContext, private config: RouterConfig, private sink?: RoutingSink) {}
+  constructor(private repo: AgentRepository, private routing: RoutingContext, private config: RouterConfig, private sink?: RoutingSink,
+    private loadContext?: (w:Workflow,t:Task,maxChars:number)=>Promise<string[]>) {}
   async review(workflowId: string, taskId: string) {
     const w = await this.repo.workflow(workflowId), task = await this.repo.task(taskId);
     if (!w || !task || task.workflow_id !== w.id || w.status !== "active") throw new Error("Workflow is unavailable.");
@@ -76,6 +78,7 @@ export class Orchestrator {
       const deps = await this.repo.dependencies(w.id);
       const wanted = new Set(deps.filter(d => d.task_id === t.id).map(d => d.depends_on));
       const artifacts = (await this.repo.artifacts(w.id)).filter(a => wanted.has(a.task_id)).map(a => a.content);
+      if (this.loadContext) artifacts.unshift(...await this.loadContext(w,t,Math.max(0,Math.min(limits.contextChars,7600-t.task_description.length))));
       const feedback = await this.repo.feedback(t.id);
       if (feedback) artifacts.unshift("Review feedback: " + feedback);
       const p = profile(t.agent_type);

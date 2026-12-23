@@ -7,6 +7,7 @@ import { Orchestrator } from "./orchestrator";
 import { ProjectRepository } from "../projects/repository";
 import { applyDeveloperFiles } from "./project-files";
 import { validateLimits } from "./plan";
+import { BuilderService } from "../projects/builder/service";
 
 const reply = (data: unknown, status = 200) => Response.json(data,{status});
 const fail = (code: string, message: string, status: number) => reply({error:{code,message}},status);
@@ -72,7 +73,9 @@ export async function handleAgentsApi(request: Request, path: string[], bindings
       if (action === "pause" || action === "resume" || action === "cancel") return reply({data:await repo.control(w.id,action)});
       if (action === "step") {
         const { context, config } = await routingContext(bindings);
-        return reply({data:await new Orchestrator(repo,context,config,new RoutingHistoryRepository(bindings.DB)).step(w.id)});
+        const builder=new BuilderService(bindings);
+        return reply({data:await new Orchestrator(repo,context,config,new RoutingHistoryRepository(bindings.DB),
+          (workflow,t,max)=>builder.context(workflow.project_id,t.task_description,t.id,max,workflow.request)).step(w.id)});
       }
     }
     if (op === "tasks" && path.length === 4) {

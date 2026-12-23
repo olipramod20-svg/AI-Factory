@@ -44,7 +44,7 @@ export function validatePlan(value: unknown, maxTasks: number): PlanTask[] {
   return tasks;
 }
 export function selectContext(request: string, artifacts: string[], maxChars: number) {
-  const head = ("Request: " + request).slice(0, Math.max(0, Math.floor(maxChars * 0.6)));
+  const head = ("Request: " + request).slice(0, Math.max(0, Math.floor(maxChars * 0.35)));
   let result = head;
   for (const artifact of artifacts) {
     const remaining = maxChars - result.length;

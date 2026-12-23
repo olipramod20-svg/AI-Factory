@@ -13,6 +13,7 @@ AI Factory is a cloud development workspace with a responsive dashboard, project
 - D1 migrations, R2 file storage interface and health endpoint
 - Model Center with provider and model browsing, filters and public catalog previews
 - Agent Center with persistent task graphs, routed execution, reviews and approved project files
+- Project Builder with specifications, starter templates, versioned files, checkpoints and an editor
 
 ## Architecture
 
@@ -50,7 +51,7 @@ The unit suite runs the migration against SQLite and exercises the API lifecycle
 
 ## Current limitations
 
-This is a shared workspace. Account authentication and per-user access control are not implemented. Anyone who can reach a configured project API can manage shared project metadata. Do not place private data in it or expose a configured workspace publicly until identity and access controls are implemented. Published is a metadata status and does not perform a deployment. The generation button explains that the engine is unavailable.
+This is a shared workspace. Account authentication and per-user access control are not implemented. Published is a metadata status and does not perform a deployment. Generated projects are stored as files and are not executed by the application.
 
 See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) for the remaining phases.
 
@@ -65,3 +66,7 @@ See [router architecture](docs/AI_ROUTER.md), [API](docs/ROUTER_API.md) and [con
 ## Agent orchestration
 
 See [agent architecture, configuration and API](docs/AGENT_ORCHESTRATION.md). Workflows require D1. Applying approved files requires R2. Workflow steps are driven from the command center.
+
+## Project Builder
+
+See [Project Builder architecture and API](docs/PROJECT_BUILDER.md). Apply migration 0007 alongside the earlier migrations. File editing requires R2.

@@ -14,4 +14,5 @@ export interface Bindings {
   DB?: Database; FILES?: ObjectStore; FREE_ONLY_MODE?: string;
   AI?: import("../ai/providers/workers-ai").WorkersAiBinding;
   WORKERS_AI_FREE_PLAN?: string;
+  BUILDER_MAX_FILES?: string; BUILDER_STORAGE_BYTES?: string;
 }

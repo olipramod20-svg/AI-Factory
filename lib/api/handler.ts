@@ -4,6 +4,7 @@ import { handleRegistryApi } from "../ai/api";
 import type { Bindings } from "../db/types";
 import { ProjectRepository } from "../projects/repository";
 import { validateProject } from "../projects/types";
+import { handleBuilderApi } from "../projects/builder/api";
 function reply(data: unknown, status = 200) { return Response.json(data, { status }); }
 function fail(code: string, message: string, status: number) { return reply({ error: { code, message } }, status); }
 export async function handleApi(request: Request, path: string[], bindings: Bindings): Promise<Response> {
@@ -13,6 +14,10 @@ export async function handleApi(request: Request, path: string[], bindings: Bind
   if (path[0] === "agents") return handleAgentsApi(request, path, bindings);
   if (path[0] === "router") return handleRouterApi(request, path, bindings);
   if (path[0] === "models" || path[0] === "providers") return handleRegistryApi(request, path, bindings);
+  if (path[0] === "projects") {
+    const response=await handleBuilderApi(request,path,bindings);
+    if (response) return response;
+  }
   if (path[0] === "projects" && path[2] === "files" && (path.length === 3 || path.length === 4)) {
     if (method !== "GET") return fail("METHOD_NOT_ALLOWED","Method not supported.",405);
     if (!bindings.DB) return fail("STORAGE_UNAVAILABLE","Workspace storage is not configured.",503);

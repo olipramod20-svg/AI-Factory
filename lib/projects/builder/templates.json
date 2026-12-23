@@ -1,0 +1,208 @@
+[
+  {
+    "id": "static",
+    "name": "Static website",
+    "category": "website",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "instructions": "Open index.html in a browser.",
+    "limitations": "Static pages only.",
+    "files": {
+      "index.html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Project</title><link rel=\"stylesheet\" href=\"style.css\"></head>\n<body><main><h1>Welcome</h1><p>Your project starts here.</p></main></body></html>",
+      "style.css": "*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f5f7fb;color:#17233a}main{max-width:960px;margin:8vh auto;padding:2rem}h1{font-size:clamp(2rem,6vw,4rem)}"
+    },
+    "description": "A static HTML and CSS site."
+  },
+  {
+    "id": "vite-react",
+    "name": "React with Vite",
+    "category": "web_app",
+    "technologies": [
+      "React",
+      "Vite",
+      "JavaScript"
+    ],
+    "instructions": "Run npm install, then npm run dev.",
+    "limitations": "Client-side starter. No backend included.",
+    "files": {
+      "package.json": "{\n  \"name\": \"react-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.3.1\",\n    \"react-dom\": \"^19.3.1\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^8.0.0\"\n  }\n}\n",
+      "index.html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Project</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/src/main.jsx\"></script></body></html>",
+      "src/main.jsx": "import React from \"react\";\nimport {createRoot} from \"react-dom/client\";\nimport \"./style.css\";\nfunction App(){return <main><h1>Welcome</h1><p>Your project starts here.</p></main>}\ncreateRoot(document.getElementById(\"root\")).render(<App/>);\n",
+      "src/style.css": "*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f5f7fb;color:#17233a}main{max-width:960px;margin:8vh auto;padding:2rem}h1{font-size:clamp(2rem,6vw,4rem)}"
+    },
+    "description": "A client-side React application."
+  },
+  {
+    "id": "next",
+    "name": "Next.js application",
+    "category": "web_app",
+    "technologies": [
+      "Next.js",
+      "React"
+    ],
+    "instructions": "Run npm install, then npm run dev.",
+    "limitations": "Basic App Router page only.",
+    "files": {
+      "package.json": "{\n  \"name\": \"next-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  },\n  \"dependencies\": {\n    \"next\": \"latest\",\n    \"react\": \"latest\",\n    \"react-dom\": \"latest\"\n  },\n  \"devDependencies\": {}\n}\n",
+      "app/layout.jsx": "export default function Layout({children}){return <html lang=\"en\"><body>{children}</body></html>}\n",
+      "app/page.jsx": "export default function Home(){return <main><h1>Welcome</h1><p>Your project starts here.</p></main>}\n"
+    },
+    "description": "A Next.js App Router page."
+  },
+  {
+    "id": "node-api",
+    "name": "Node HTTP API",
+    "category": "api",
+    "technologies": [
+      "Node.js",
+      "JavaScript"
+    ],
+    "instructions": "Run node server.js and open http://localhost:3000.",
+    "limitations": "In-memory example endpoint.",
+    "files": {
+      "package.json": "{\n  \"name\": \"node-api\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node server.js\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {}\n}\n",
+      "server.js": "import {createServer} from \"node:http\";\ncreateServer((req,res)=>{res.setHeader(\"Content-Type\",\"application/json\");res.end(JSON.stringify(req.url===\"/health\"?{status:\"ok\"}:{message:\"Welcome\"}))}).listen(3000);\n"
+    },
+    "description": "A minimal HTTP JSON service."
+  },
+  {
+    "id": "worker",
+    "name": "Cloudflare Worker",
+    "category": "api",
+    "technologies": [
+      "Cloudflare",
+      "JavaScript"
+    ],
+    "instructions": "Run npm install, then npm run dev.",
+    "limitations": "Worker starter without persistent storage.",
+    "files": {
+      "package.json": "{\n  \"name\": \"worker-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"wrangler dev\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"wrangler\": \"latest\"\n  }\n}\n",
+      "wrangler.jsonc": "{\n  \"name\": \"worker-project\",\n  \"main\": \"src/index.js\",\n  \"compatibility_date\": \"2026-12-01\"\n}",
+      "src/index.js": "export default {fetch(){return Response.json({message:\"Welcome\"})}};\n"
+    },
+    "description": "A Cloudflare Worker HTTP handler."
+  },
+  {
+    "id": "canvas",
+    "name": "Canvas 2D game",
+    "category": "game_2d",
+    "technologies": [
+      "HTML",
+      "JavaScript",
+      "Canvas"
+    ],
+    "instructions": "Open index.html in a browser and use arrow keys.",
+    "limitations": "Movement demo without physics or audio.",
+    "files": {
+      "index.html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Canvas game</title></head><body><h1>Canvas game</h1><p>Use arrow keys to move.</p><canvas id=\"game\" width=\"640\" height=\"360\"></canvas><script src=\"game.js\"></script></body></html>",
+      "game.js": "const canvas=document.querySelector(\"canvas\"), ctx=canvas.getContext(\"2d\");\nconst player={x:100,y:100}, keys=new Set();\naddEventListener(\"keydown\",e=>keys.add(e.key));\naddEventListener(\"keyup\",e=>keys.delete(e.key));\nfunction frame(){player.x=Math.max(0,Math.min(620,player.x+(Number(keys.has(\"ArrowRight\"))-Number(keys.has(\"ArrowLeft\")))*3));player.y=Math.max(0,Math.min(340,player.y+(Number(keys.has(\"ArrowDown\"))-Number(keys.has(\"ArrowUp\")))*3));ctx.fillStyle=\"#17233a\";ctx.fillRect(0,0,640,360);ctx.fillStyle=\"#63b3ff\";ctx.fillRect(player.x,player.y,20,20);requestAnimationFrame(frame)}frame();\n"
+    },
+    "description": "A keyboard-controlled Canvas scene."
+  },
+  {
+    "id": "phaser",
+    "name": "Phaser game",
+    "category": "game_2d",
+    "technologies": [
+      "Phaser",
+      "Vite",
+      "JavaScript"
+    ],
+    "instructions": "Run npm install, then npm run dev.",
+    "limitations": "Single scene movement starter.",
+    "files": {
+      "package.json": "{\n  \"name\": \"phaser-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"phaser\": \"latest\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^8.0.0\"\n  }\n}\n",
+      "index.html": "<!doctype html><html><head><meta charset=\"utf-8\"></head><body><script type=\"module\" src=\"/src/game.js\"></script></body></html>",
+      "src/game.js": "import Phaser from \"phaser\";\nclass Scene extends Phaser.Scene{create(){this.player=this.add.rectangle(100,100,24,24,0x63b3ff);this.keys=this.input.keyboard.createCursorKeys()}update(){this.player.x+=(Number(this.keys.right.isDown)-Number(this.keys.left.isDown))*3;this.player.y+=(Number(this.keys.down.isDown)-Number(this.keys.up.isDown))*3}}\nnew Phaser.Game({type:Phaser.AUTO,width:640,height:360,scene:Scene});\n"
+    },
+    "description": "A single Phaser scene."
+  },
+  {
+    "id": "three",
+    "name": "Three.js scene",
+    "category": "game_3d",
+    "technologies": [
+      "Three.js",
+      "Vite",
+      "JavaScript"
+    ],
+    "instructions": "Run npm install, then npm run dev.",
+    "limitations": "Rotating scene starter without physics or assets.",
+    "files": {
+      "package.json": "{\n  \"name\": \"three-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"three\": \"latest\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^8.0.0\"\n  }\n}\n",
+      "index.html": "<!doctype html><html><head><meta charset=\"utf-8\"></head><body style=\"margin:0\"><script type=\"module\" src=\"/src/scene.js\"></script></body></html>",
+      "src/scene.js": "import * as THREE from \"three\";\nconst scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,100);\nconst renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);camera.position.z=4;\nconst cube=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshNormalMaterial());scene.add(cube);\nfunction frame(){cube.rotation.x+=0.01;cube.rotation.y+=0.01;renderer.render(scene,camera);requestAnimationFrame(frame)}frame();\n"
+    },
+    "description": "A rotating Three.js scene."
+  },
+  {
+    "id": "expo",
+    "name": "Expo mobile app",
+    "category": "mobile",
+    "technologies": [
+      "React Native",
+      "Expo"
+    ],
+    "instructions": "Run npm install, then npx expo start.",
+    "limitations": "Basic screen. Native builds require the Expo toolchain.",
+    "files": {
+      "package.json": "{\n  \"name\": \"mobile-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"expo start\"\n  },\n  \"dependencies\": {\n    \"expo\": \"latest\",\n    \"react\": \"latest\",\n    \"react-native\": \"latest\"\n  },\n  \"devDependencies\": {}\n}\n",
+      "app.json": "{\n  \"expo\": {\n    \"name\": \"Mobile Project\",\n    \"slug\": \"mobile-project\"\n  }\n}",
+      "App.js": "import React from \"react\";import {View,Text} from \"react-native\";\nexport default function App(){return <View style={{padding:32}}><Text>Welcome</Text></View>}\n"
+    },
+    "description": "A basic React Native screen."
+  },
+  {
+    "id": "electron",
+    "name": "Electron desktop app",
+    "category": "desktop",
+    "technologies": [
+      "Electron",
+      "HTML",
+      "JavaScript"
+    ],
+    "instructions": "Run npm install, then npm start.",
+    "limitations": "Basic desktop window without packaging.",
+    "files": {
+      "package.json": "{\n  \"name\": \"desktop-project\",\n  \"private\": true,\n  \"main\": \"main.cjs\",\n  \"scripts\": {\n    \"start\": \"electron .\"\n  },\n  \"devDependencies\": {\n    \"electron\": \"latest\"\n  }\n}",
+      "main.cjs": "const {app,BrowserWindow}=require(\"electron\");\napp.whenReady().then(()=>{const window=new BrowserWindow({width:900,height:650});window.loadFile(\"index.html\")});\napp.on(\"window-all-closed\",()=>app.quit());\n",
+      "index.html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Project</title><link rel=\"stylesheet\" href=\"style.css\"></head>\n<body><main><h1>Welcome</h1><p>Your project starts here.</p></main></body></html>",
+      "style.css": "*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f5f7fb;color:#17233a}main{max-width:960px;margin:8vh auto;padding:2rem}h1{font-size:clamp(2rem,6vw,4rem)}"
+    },
+    "description": "A desktop window displaying a local page."
+  },
+  {
+    "id": "research",
+    "name": "Research workspace",
+    "category": "research",
+    "technologies": [
+      "Markdown"
+    ],
+    "instructions": "Edit the Markdown documents in your editor.",
+    "limitations": "Document workspace without source retrieval.",
+    "files": {
+      "README.md": "# Research project\n\n## Objective\n\n## Scope\n\n## Sources\n\n## Findings\n",
+      "notes.md": "# Research notes\n\n"
+    },
+    "description": "A Markdown research notebook."
+  },
+  {
+    "id": "node-cli",
+    "name": "Node.js command-line tool",
+    "category": "software",
+    "technologies": [
+      "Node.js",
+      "JavaScript"
+    ],
+    "instructions": "Run node cli.js followed by a message.",
+    "limitations": "Command-line starter without external dependencies.",
+    "files": {
+      "package.json": "{\n  \"name\": \"cli-project\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"start\": \"node cli.js\"\n  }\n}",
+      "cli.js": "const message=process.argv.slice(2).join(\" \") || \"Welcome\";\nconsole.log(message);\n"
+    },
+    "description": "A command-line program."
+  }
+]

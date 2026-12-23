@@ -2,6 +2,7 @@
 import { ModelCenter } from "./model-center";
 import { RoutingCenter } from "./routing-center";
 import { AgentCenter } from "./agent-center";
+import { ProjectBuilder } from "./project-builder";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, CirclePlus, Clock3, Command, Database, FileStack, FolderOpen, Layers3, Menu, Moon, PanelLeftClose, Plus, Rocket, Search, Settings2, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { navigation, capabilities } from "./navigation";
@@ -86,7 +87,7 @@ export function Workspace({ path }: { path: string[] }) {
   function submitPrompt(e: FormEvent) {
     e.preventDefault();
     if (prompt.trim().length < 12) { setNotice("Enter at least 12 characters to describe your project."); return; }
-    setNotice("The generation engine is planned for a later phase. Your prompt has not been submitted.");
+    window.location.assign("/project-builder?request="+encodeURIComponent(prompt.trim()));
   }
   const stats = [
     { label: "Total projects", value: data.stats.total, icon: Layers3, color: "blue" },
@@ -135,10 +136,12 @@ export function Workspace({ path }: { path: string[] }) {
     body = <><a href="/projects" className="text-link"><ArrowDownLeft size={16}/> All projects</a>
       {state === "loading" ? <p>Loading project…</p> : project ? <><div className="page-heading"><div><div className="eyebrow">PROJECT DETAILS</div><h1>{project.name}</h1><p>{project.description || "No description provided."}</p></div></div>
         <div className="detail-card"><div className="detail-meta"><span>{project.project_type}</span><span>{project.status}</span><span>Created {formatDate(project.created_at)}</span><span>Updated {formatDate(project.updated_at)}</span></div>
-          <div className="command-actions"><button className="primary" onClick={() => openPanel("edit")}>Edit project</button><button className="secondary" onClick={() => openPanel("delete")}><Trash2 size={16}/> Delete</button></div>
+          <div className="command-actions"><a className="primary" href={"/project-builder?id="+project.id}>Open workspace</a><button className="secondary" onClick={() => openPanel("edit")}>Edit project</button><button className="secondary" onClick={() => openPanel("delete")}><Trash2 size={16}/> Delete</button></div>
         </div></> : <p role="status">Project unavailable or not found.</p>}</>;
   } else if (section === "router") {
     body = <RoutingCenter/>;
+  } else if (section === "project-builder") {
+    body = <ProjectBuilder/>;
   } else if (section === "agent-center") {
     body = <AgentCenter/>;
   } else if (section === "model-center") {

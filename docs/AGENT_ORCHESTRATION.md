@@ -26,6 +26,8 @@ The manager currently uses deterministic coordination. Specialists use routed mo
 5. Apply approved developer files explicitly. File contents are stored in R2 and version metadata in D1.
 6. Completion is recorded when all remaining tasks are completed or cancelled.
 
+Project Builder supplies relevant file versions to agent tasks. Applying a change to an existing file requires the matching expectedVersion and a recorded context reference for that task. A checkpoint is created before applying the files.
+
 Task state is stored in D1. Pending tasks wait for dependencies, ready tasks can be claimed, running tasks have a lease, and results move to review. Waiting tasks pause when no compatible free model is available. Failed tasks can be retried or reassigned within limits. Cancelling a task also cancels its unstarted dependents. Pausing and cancelling a workflow prevent new claims. Running calls may finish before a pause takes effect. Cancellation discards late results.
 
 The command center drives steps while the user selects Run ready tasks. Each request claims at most one task. There is no scheduled queue consumer or always-on worker. Reopen the workflow and run ready tasks to continue after an interruption. Expired leases can be reclaimed for text generation within the call budget.

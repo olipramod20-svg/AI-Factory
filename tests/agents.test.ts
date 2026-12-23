@@ -13,7 +13,7 @@ import { handleApi } from "../lib/api/handler";
 
 function database(): Database {
   const sql = new DatabaseSync(":memory:");
-  for (const file of ["0001_foundation","0002_model_registry","0003_registry_seed","0004_routing","0005_agent_workflows","0006_workers_ai_catalog"])
+  for (const file of ["0001_foundation","0002_model_registry","0003_registry_seed","0004_routing","0005_agent_workflows","0006_workers_ai_catalog","0007_project_builder"])
     sql.exec(readFileSync("migrations/" + file + ".sql","utf8"));
   sql.prepare("INSERT INTO projects (id,name,project_type,status,created_at,updated_at) VALUES ('p','Project','Website','Active','2026','2026')").run();
   const operations = new WeakMap<Statement,()=>unknown>();
