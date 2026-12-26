@@ -71,3 +71,5 @@ See [agent architecture, configuration and API](docs/AGENT_ORCHESTRATION.md). Wo
 ## Project Builder
 
 See [Project Builder architecture and API](docs/PROJECT_BUILDER.md). Apply migration 0007 alongside the earlier migrations. File editing requires R2.
+
+See the [free infrastructure audit](docs/FREE_INFRASTRUCTURE_AUDIT.md) and [production readiness decision](docs/PRODUCTION_READINESS.md) for service configuration limits and outstanding release requirements.
