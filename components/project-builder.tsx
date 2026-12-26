@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { Folder, FileText, Save, Play, Plus, RefreshCw } from "lucide-react";
+import { Folder, FileText, Save, Play, Plus, RefreshCw, Download } from "lucide-react";
 import type { Project } from "@/lib/projects/types";
 import type { Specification, Category } from "@/lib/projects/builder/specification";
 import { categories } from "@/lib/projects/builder/specification";
@@ -208,6 +208,49 @@ export function ProjectBuilder() {
       await refresh(id);
     });
   }
+  function downloadBrief() {
+    if (!spec) return;
+    const lines=[
+      `# ${spec.name}`,
+      "",
+      `- Category: ${spec.category}`,
+      `- Objective: ${spec.objective}`,
+      `- Audience: ${spec.audience || "Not specified"}`,
+      `- Technologies: ${spec.technologies.join(", ") || "Not specified"}`,
+      `- Design direction: ${spec.design || "Not specified"}`,
+      "",
+      "## Features",
+      ...(spec.features.length ? spec.features.map(feature=>`- ${feature}`) : ["- Not specified"]),
+      "",
+      "## Open questions",
+      ...(spec.questions.length ? spec.questions.map(question=>`- ${question}`) : ["- None recorded"]),
+      "",
+      "## Development plan",
+      ...(plan ? [
+        `- Status: ${plan.status}`,
+        `- Source: ${plan.plan.source}`,
+        `- Starter template: ${plan.plan.templateId}`,
+        "",
+        plan.plan.architecture,
+        "",
+        "### Milestones",
+        ...(plan.plan.milestones.length ? plan.plan.milestones.map(milestone=>`- ${milestone.title}`) : ["- None recorded"]),
+      ] : ["No development plan has been generated."]),
+      "",
+      "## Current project state",
+      `- Files listed: ${files.length}`,
+      `- Execution: ${runtime?.generatedCodeExecuted ? "Executed" : "Not executed by AI Factory"}`,
+      `- Preview: ${runtime?.preview.status ?? "Unavailable"}`,
+      "",
+    ];
+    const blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=url;
+    link.download=(spec.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ai-factory-project")+"-brief.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
   return <>
     <div className="page-heading"><div><div className="eyebrow">PROJECT WORKSPACE</div><h1>Project Builder<span className="heading-dot">.</span></h1>
       <p>Create a specification, review a plan and work with versioned project files.</p></div></div>
@@ -233,7 +276,8 @@ export function ProjectBuilder() {
             <p>Generated code executed · No. Preview · Unavailable. {runtime.preview.reason}</p>
           </div>
         </section>}
-        <section className="section-block"><div className="section-heading"><h2>Project specification</h2></div>
+        <section className="section-block"><div className="section-heading"><h2>Project specification</h2>
+          <button disabled={!spec} onClick={downloadBrief}><Download size={15}/> Download project brief</button></div>
           <div className="detail-card project-form">
             <label>Name<input className="field" value={spec.name} onChange={e=>setSpec({...spec,name:e.target.value})}/></label>
             <label>Category<select className="field" value={spec.category} onChange={e=>setSpec({...spec,category:e.target.value as Category})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
@@ -291,3 +335,4 @@ export function ProjectBuilder() {
     </>}
   </>;
 }
+
