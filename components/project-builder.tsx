@@ -12,6 +12,9 @@ type Checkpoint={id:string;description:string;created_at:string};
 type Tab={path:string;content:string;version:number;saved:string};
 type Workflow={workflow:{status:string;reason:string|null};tasks:{id:string;title:string;status:string;agent_type:string}[]};
 type TemplateInfo={id:string;name:string;description:string;instructions:string;limitations:string};
+type RuntimeInfo={runtime:string;runtimes:string[];packageManager:string|null;availableScripts:{name:string;command:string}[];
+  lockfile:string|null;files:number;build:{status:string;script:string|null};tests:{status:string;scripts:string[]};
+  preview:{status:string;reason:string};generatedCodeExecuted:false};
 async function call<T>(path:string,method="GET",data?:unknown):Promise<T> {
   const r=await fetch("/api/v1/"+path,{method,...(data===undefined ? {} : {headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})});
   const result=await r.json() as {data:T;error?:{message:string}};
@@ -71,6 +74,7 @@ export function ProjectBuilder() {
   const [comparison,setComparison]=useState<{path:string;before:number|null;after:number|null}[]|null>(null);
   const [activity,setActivity]=useState<{action:string;detail:string;created_at:string}[]>([]);
   const [workflow,setWorkflow]=useState<Workflow|null>(null);
+  const [runtime,setRuntime]=useState<RuntimeInfo|null>(null);
   const [tabs,setTabs]=useState<Tab[]>([]);
   const [active,setActive]=useState("");
   const [query,setQuery]=useState("");
@@ -94,6 +98,7 @@ export function ProjectBuilder() {
       call<{action:string;detail:string;created_at:string}[]>(p+"/activity")
     ]);
     setSpec(s);setPlan(pl);setFiles(f);setDirs(d.map(x=>x.path));setCheckpoints(c);setActivity(a);
+    setRuntime(await call<RuntimeInfo>(p+"/runtime"));
     if (pl?.workflow_id) {
       const w=await call<Workflow>("agents/workflows/"+pl.workflow_id);setWorkflow(w);
     } else setWorkflow(null);
@@ -220,6 +225,14 @@ export function ProjectBuilder() {
       {projects.find(p=>p.id===id) && <p className="registry-note">{projects.find(p=>p.id===id)?.status} · {files.length} files shown · Updated {projects.find(p=>p.id===id)?.updated_at}</p>}
       <div className="command-actions">{(["overview","files","activity"] as const).map(s=><button key={s} className={section===s?"primary":"secondary"} onClick={()=>setSection(s)}>{s}</button>)}</div>
       {section==="overview" && spec && <>
+        {runtime && <section className="section-block"><div className="section-heading"><h2>Runtime preflight</h2></div>
+          <div className="detail-card"><p>Detected runtime · {runtime.runtimes.join(", ")||runtime.runtime}</p>
+            <p>Package manager · {runtime.packageManager ?? "Unknown"} · Lockfile · {runtime.lockfile ?? "None detected"} · Files · {runtime.files}</p>
+            <p>Build · {runtime.build.status}{runtime.build.script ? " · "+runtime.build.script : ""} · Tests · {runtime.tests.scripts.join(", ")||"No familiar test script detected"}</p>
+            {runtime.availableScripts.length>0 && <details><summary>Declared package scripts</summary>{runtime.availableScripts.map(s=><p key={s.name}><code>{s.name}</code> · <code>{s.command}</code></p>)}</details>}
+            <p>Generated code executed · No. Preview · Unavailable. {runtime.preview.reason}</p>
+          </div>
+        </section>}
         <section className="section-block"><div className="section-heading"><h2>Project specification</h2></div>
           <div className="detail-card project-form">
             <label>Name<input className="field" value={spec.name} onChange={e=>setSpec({...spec,name:e.target.value})}/></label>

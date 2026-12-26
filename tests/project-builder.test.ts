@@ -10,6 +10,7 @@ import { handleApi } from "../lib/api/handler";
 import { AgentRepository } from "../lib/agents/repository";
 import { Orchestrator } from "../lib/agents/orchestrator";
 import { applyDeveloperFiles } from "../lib/agents/project-files";
+import { inspectRuntime } from "../lib/projects/builder/runtime";
 import { defaultConfig, type InferenceAdapter, type ProviderHealth } from "../lib/ai/router/types";
 import type { Model } from "../lib/ai/types";
 
@@ -109,6 +110,19 @@ describe("project builder",()=>{
     expect(await fs.assets()).toHaveLength(1);
     expect((await new Response(await fs.read(asset)).arrayBuffer()).byteLength).toBe(3);
     await expect(fs.write("other.txt","text",0)).rejects.toThrow("limit");
+  });
+  it("discovers declared runtime scripts without executing project code",async()=>{
+    const b=environment(), service=new BuilderService(b);
+    const {project}=await service.create({request:"Build a React application"});
+    const fs=new ProjectFilesystem(b,project.id);
+    await fs.write("package.json",JSON.stringify({dependencies:{react:"19",vite:"8"},scripts:{build:"vite build",test:"vitest run"}}),0);
+    const report=await inspectRuntime(project.id,fs);
+    expect(report.runtimes).toContain("React");
+    expect(report.runtimes).toContain("Vite");
+    expect(report.build).toEqual({status:"not_run",script:"build"});
+    expect(report.tests).toEqual({status:"not_run",scripts:["test"]});
+    expect(report.generatedCodeExecuted).toBe(false);
+    expect(report.preview.status).toBe("unavailable");
   });
   it("uses the existing orchestrator to propose and approve a workspace",async()=>{
     const b=environment(), service=new BuilderService(b);

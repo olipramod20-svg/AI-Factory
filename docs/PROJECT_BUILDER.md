@@ -22,6 +22,8 @@ D1 stores version metadata, directories, checkpoints, asset provenance and chang
 
 Search uses file names and terms extracted when text files are saved. This supports extension and basic symbol searches without reading every R2 object. Older files have no search terms until saved again. The editor provides tabs, basic syntax highlighting, save indicators, version restore, directory navigation and asset uploads. Binary assets retain source and optional license metadata through the API.
 
+The overview also displays a read-only runtime preflight. It finds declared scripts and runtime clues in saved files. It does not execute build or test commands. See [Execution preflight](EXECUTION_PREFLIGHT.md).
+
 ## API
 
 Paths below are relative to /api/v1.

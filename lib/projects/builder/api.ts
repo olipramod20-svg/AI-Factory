@@ -8,6 +8,7 @@ import { routingContext } from "../../ai/router/context";
 import { executeRoute } from "../../ai/router/engine";
 import { RoutingHistoryRepository } from "../../ai/router/history";
 import { validateSpec } from "./specification";
+import { inspectRuntime } from "./runtime";
 
 const reply=(data:unknown,status=200)=>Response.json({data},{status});
 const fail=(message:string,status=400)=>Response.json({error:{code:"BUILDER_REQUEST_FAILED",message}},{status});
@@ -44,7 +45,7 @@ export async function handleBuilderApi(request:Request,path:string[],bindings:Bi
   if (path.length===2 && path[1]==="templates" && request.method==="GET") return reply(templates.map(({files,...t})=>({...t,files:Object.keys(files)})));
   const create=path.length===2 && path[1]==="create";
   const op=path[2];
-  if (!create && !["specification","plan","build","files","directories","versions","checkpoints","rollback","assets","activity","ai"].includes(op)) return null;
+  if (!create && !["specification","plan","build","files","directories","versions","checkpoints","rollback","assets","activity","ai","runtime"].includes(op)) return null;
   // Retain the Phase 4 file-by-ID endpoint.
   if (op==="files" && path.length===4 && request.method==="GET" && path[3]!=="content") return null;
   if (!bindings.DB) return fail("Workspace storage is not configured.",503);
@@ -54,6 +55,7 @@ export async function handleBuilderApi(request:Request,path:string[],bindings:Bi
     if (create) return fail("Method not supported.",405);
     const id=path[1]; await service.project(id);
     const fs=new ProjectFilesystem(bindings,id), params=new URL(request.url).searchParams;
+    if (op==="runtime" && method==="GET") return reply(await inspectRuntime(id,fs));
     if (op==="specification") {
       if (path.length===3 && method==="GET") return reply(await service.specification(id));
       if (path.length===3 && method==="PATCH") return reply(await service.saveSpecification(id,await body(request)));
