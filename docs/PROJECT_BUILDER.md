@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 1665)
+Total output lines: 65
+
 # Project Builder
 
 The Project Builder connects the existing project repository, D1 and R2 storage, model router and Phase 4 orchestrator. It creates a specification and a versioned workspace. Generated code is stored as text. No generated project is executed by the application Worker.
@@ -5,6 +8,8 @@ The Project Builder connects the existing project repository, D1 and R2 storage,
 ## Creation and planning
 
 Create a project from a description, optionally supplying a name and category. Local inference extracts explicit technology mentions, a feature clause and a few design preferences. The draft records assumptions and questions. The optional AI suggestion uses the router and returns a specification for the user to save.
+
+The overview can download the saved specification and current plan as a Markdown project brief. It reports the current file count and preflight execution/preview status. It does not bundle source files or claim that the project was built or run.
 
 A draft plan contains the stack, architecture outline, file list, milestones, dependencies, design, testing and acceptance notes. These fields come from category templates. The Phase 4 planner supplies a validated task graph when an eligible model is available. The plan records its source and workflow ID. Approving the plan initializes missing starter files, creates a checkpoint and approves the planner task. Existing files are preserved.
 
@@ -18,11 +23,7 @@ To add a starter, add a catalog entry with unique ID and complete file contents.
 
 ## Files and versions
 
-D1 stores version metadata, directories, checkpoints, asset provenance and change logs. R2 stores file contents. Updates append revisions. Deletion appends a tombstone. Rename and copy reference the original content. Restoring a file or checkpoint creates new revisions. Checkpoints store file IDs and compare current file references with the snapshot. Existing project files from Phase 4 remain readable.
-
-Search uses file names and terms extracted when text files are saved. This supports extension and basic symbol searches without reading every R2 object. Older files have no search terms until saved again. The editor provides tabs, basic syntax highlighting, save indicators, version restore, directory navigation and asset uploads. Binary assets retain source and optional license metadata through the API.
-
-The overview also displays a read-only runtime preflight. It finds declared scripts and runtime clues in saved files. It does not execute build or test commands. See [Execution preflight](EXECUTION_PREFLIGHT.md).
+D1 stores version metadata, directories, checkpoints, asset provenance and change logs. R2 stores file contents. Updates append revisions. Deletion appends a tombstone. Rename and copy reference the original content. Restoring a file or c…165 tokens truncated… and runtime clues in saved files. It does not execute build or test commands. See [Execution preflight](EXECUTION_PREFLIGHT.md).
 
 ## API
 
@@ -60,3 +61,4 @@ Paths below are relative to /api/v1.
 Apply migrations 0001 through 0007 to D1 and configure R2. Text files are limited to 64 KiB, uploaded assets to 2 MiB, and the default workspace to 200 current files and 50 MiB of distinct stored content. BUILDER_MAX_FILES and BUILDER_STORAGE_BYTES can lower the workspace limits at build time. Agent limits and free-only routing remain in force. Storage checks are approximate across concurrent writes. A failed metadata write can leave an unreferenced R2 object.
 
 The existing workspace is shared. Per-user ownership and isolation are not implemented in this phase. Live model calls require the verified Workers AI configuration described in AGENT_ORCHESTRATION.md. No live provider calls, generated project builds, previews or deployments were performed. Background scheduling, isolated execution and comprehensive project testing remain future work.
+
