@@ -73,3 +73,5 @@ See [agent architecture, configuration and API](docs/AGENT_ORCHESTRATION.md). Wo
 See [Project Builder architecture and API](docs/PROJECT_BUILDER.md). Apply migration 0007 alongside the earlier migrations. File editing requires R2.
 
 See the [free infrastructure audit](docs/FREE_INFRASTRUCTURE_AUDIT.md) and [production readiness decision](docs/PRODUCTION_READINESS.md) for service configuration limits and outstanding release requirements.
+
+For browser installation steps, see [Installing AI Factory](docs/INSTALLATION.md). The site can be installed from localhost during development or from HTTPS after deployment.
