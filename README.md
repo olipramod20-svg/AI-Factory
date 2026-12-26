@@ -14,6 +14,7 @@ AI Factory is a cloud development workspace with a responsive dashboard, project
 - Model Center with provider and model browsing, filters and public catalog previews
 - Agent Center with persistent task graphs, routed execution, reviews and approved project files
 - Project Builder with specifications, starter templates, versioned files, checkpoints and an editor
+- GitHub Center for live public repository, branch, commit and workflow data
 
 ## Architecture
 

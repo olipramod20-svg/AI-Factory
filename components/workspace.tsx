@@ -3,6 +3,7 @@ import { ModelCenter } from "./model-center";
 import { RoutingCenter } from "./routing-center";
 import { AgentCenter } from "./agent-center";
 import { ProjectBuilder } from "./project-builder";
+import { GithubBrowser } from "./github-browser";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Activity, ArrowDownLeft, ArrowRight, Bell, Check, ChevronDown, ChevronRight, CircleHelp, CirclePlus, Clock3, Command, Database, FileStack, FolderOpen, Layers3, Menu, Moon, PanelLeftClose, Plus, Rocket, Search, Settings2, Sparkles, Sun, Trash2, UserRound, X } from "lucide-react";
 import { navigation, capabilities } from "./navigation";
@@ -142,6 +143,8 @@ export function Workspace({ path }: { path: string[] }) {
     body = <RoutingCenter/>;
   } else if (section === "project-builder") {
     body = <ProjectBuilder/>;
+  } else if (section === "github-center") {
+    body = <GithubBrowser/>;
   } else if (section === "agent-center") {
     body = <AgentCenter/>;
   } else if (section === "model-center") {
